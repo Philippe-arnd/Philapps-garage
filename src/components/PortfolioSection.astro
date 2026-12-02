@@ -22,9 +22,11 @@ import portfolioData from '../data/portfolio.json';
                     <h3 class="text-xl mb-3 font-bold text-white group-hover:text-dos-green transition-colors duration-300 oxanium-title">{app.title}</h3>
                     <p class="font-sans text-sm leading-relaxed text-white/50 flex-grow">{app.desc}</p>
                     
-                    <a href={app.url} target="_blank" class="mt-8 win95-btn text-center block !py-3 !text-xs tracking-widest">
-                        Launch_App
-                    </a>
+                    {!app.unavailable && (
+                        <a href={app.url} target="_blank" class="mt-8 win95-btn text-center block !py-3 !text-xs tracking-widest">
+                            Launch_App
+                        </a>
+                    )}
                 </div>
             ))}
         </div>
