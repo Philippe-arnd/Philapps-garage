@@ -25,7 +25,8 @@
     "desc": "The finest of French craftsmanship, brought directly to Austria",
     "url": "https://drops.philapps.com/",
     "filename": "LeComptoir",
-    "image": "/portfolio/LeComptoir.jpg"
+    "image": "/portfolio/LeComptoir.jpg",
+    "unavailable": true
   },
   {
     "title": "The Watcher",
@@ -39,6 +40,15 @@
     "desc": "The GeoGuessr of cinema! Guess the exact timestamp of movie scenes. Daily challenges, categories, and friend duels. Are you pixel-perfect? 🎬",
     "url": "https://timestamp.philapps.com",
     "filename": "Timestamp",
-    "image": "/portfolio/Timestamp.jpg"
+    "image": "/portfolio/Timestamp.jpg",
+    "unavailable": true
+  },
+  {
+    "title": "OpenLens",
+    "desc": "Self-hosted product monitoring and analytics in one Rust binary. Events, funnels, retention, session replay, errors, feature flags and experiments. Zero config, open source (AGPL).",
+    "url": "https://philippe-arnd.github.io/OpenLens/",
+    "filename": "OpenLens",
+    "image": "/portfolio/OpenLens.png",
+    "staticImage": "OpenLens.png"
   }
 ]

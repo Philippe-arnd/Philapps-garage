@@ -27,7 +27,8 @@ const apps = [
         title: "Le Comptoir", 
         desc: "The finest of French craftsmanship, brought directly to Austria", 
         url: 'https://drops.philapps.com/', 
-        filename: 'LeComptoir' 
+        filename: 'LeComptoir',
+        unavailable: true 
     },
     { 
         title: "The Watcher", 
@@ -39,7 +40,8 @@ const apps = [
         title: "Timestamp", 
         desc: "The GeoGuessr of cinema! Guess the exact timestamp of movie scenes. Daily challenges, categories, and friend duels. Are you pixel-perfect? 🎬", 
         url: 'https://timestamp.philapps.com', 
-        filename: 'Timestamp' 
+        filename: 'Timestamp',
+        unavailable: true 
     },
 ];
 
@@ -59,9 +61,21 @@ if (!fs.existsSync(DATA_DIR)){
 (async () => {
     console.log('📸 Starting Static Preview Generator...');
     const browser = await chromium.launch();
-    const portfolioData = [];
+    const portfolioData = [    {
+        title: "OpenLens",
+        desc: "Self-hosted product monitoring and analytics in one Rust binary. Events, funnels, retention, session replay, errors, feature flags and experiments. Zero config, open source (AGPL).",
+        url: 'https://philippe-arnd.github.io/OpenLens/',
+        filename: 'OpenLens',
+        staticImage: 'OpenLens.png' // official social preview, not a live capture
+    },
+];
     
     for (const app of apps) {
+        if (app.unavailable || app.staticImage) {
+            // Offline app or fixed image: keep the existing file, no live capture
+            portfolioData.push({ ...app, image: `/portfolio/${app.staticImage || app.filename + '.jpg'}` });
+            continue;
+        }
         console.log(`> Processing: ${app.url}`);
         const context = await browser.newContext({
             viewport: { width: 1280, height: 800 }
